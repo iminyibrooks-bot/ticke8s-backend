@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+enum OrderStatus {
+  COMPLETED
+  CANCELLED
+}
+
+enum TicketStatus {
+  VALID
+  USED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CUSTOMER)
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id          Int          @id @default(autoincrement())
+  title       String
+  venue       String
+  description String?
+  date        DateTime
+  ticketTypes TicketType[]
+  createdAt   DateTime     @default(now())
+}
+
+model TicketType {
+  id       Int      @id @default(autoincrement())
+  eventId  Int
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name     String
+  price    Int
+  quantity Int
+  sold     Int      @default(0)
+  tickets  Ticket[]
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int
+  user      User        @relation(fields: [userId], references: [id])
+  total     Int
+  status    OrderStatus @default(COMPLETED)
+  tickets   Ticket[]
+  createdAt DateTime    @default(now())
+}
+
+model Ticket {
+  id           Int          @id @default(autoincrement())
+  orderId      Int
+  order        Order        @relation(fields: [orderId], references: [id])
+  ticketTypeId Int
+  ticketType   TicketType   @relation(fields: [ticketTypeId], references: [id])
+  code         String       @unique @default(uuid())
+  status       TicketStatus @default(VALID)
+  createdAt    DateTime     @default(now())
+}
