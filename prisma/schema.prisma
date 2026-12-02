@@ -13,7 +13,8 @@ enum Role {
 }
 
 enum OrderStatus {
-  COMPLETED
+  PENDING
+  PAID
   CANCELLED
 }
 
@@ -43,14 +44,23 @@ model Event {
 }
 
 model TicketType {
-  id       Int      @id @default(autoincrement())
-  eventId  Int
-  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  name     String
-  price    Int
-  quantity Int
-  sold     Int      @default(0)
-  tickets  Ticket[]
+  id      Int    @id @default(autoincrement())
+  eventId Int
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name    String
+  price   Int
+  seats   Seat[]
+}
+
+model Seat {
+  id           Int        @id @default(autoincrement())
+  ticketTypeId Int
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+  row          String
+  number       Int
+  ticket       Ticket?
+
+  @@unique([ticketTypeId, row, number])
 }
 
 model Order {
@@ -58,18 +68,18 @@ model Order {
   userId    Int
   user      User        @relation(fields: [userId], references: [id])
   total     Int
-  status    OrderStatus @default(COMPLETED)
+  status    OrderStatus @default(PENDING)
   tickets   Ticket[]
   createdAt DateTime    @default(now())
 }
 
 model Ticket {
-  id           Int          @id @default(autoincrement())
-  orderId      Int
-  order        Order        @relation(fields: [orderId], references: [id])
-  ticketTypeId Int
-  ticketType   TicketType   @relation(fields: [ticketTypeId], references: [id])
-  code         String       @unique @default(uuid())
-  status       TicketStatus @default(VALID)
-  createdAt    DateTime     @default(now())
+  id        Int          @id @default(autoincrement())
+  orderId   Int
+  order     Order        @relation(fields: [orderId], references: [id])
+  seatId    Int          @unique
+  seat      Seat         @relation(fields: [seatId], references: [id])
+  code      String       @unique @default(uuid())
+  status    TicketStatus @default(VALID)
+  createdAt DateTime     @default(now())
 }

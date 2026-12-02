@@ -33,6 +33,11 @@ export type Event = Prisma.EventModel
  */
 export type TicketType = Prisma.TicketTypeModel
 /**
+ * Model Seat
+ * 
+ */
+export type Seat = Prisma.SeatModel
+/**
  * Model Order
  * 
  */

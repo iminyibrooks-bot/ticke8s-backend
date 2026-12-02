@@ -18,7 +18,8 @@ export type Role = (typeof Role)[keyof typeof Role]
 
 
 export const OrderStatus = {
-  COMPLETED: 'COMPLETED',
+  PENDING: 'PENDING',
+  PAID: 'PAID',
   CANCELLED: 'CANCELLED'
 } as const
 

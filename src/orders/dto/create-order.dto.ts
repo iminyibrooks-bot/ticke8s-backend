@@ -1,11 +1,9 @@
-import { IsInt, Max, Min } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsInt } from 'class-validator';
 
 export class CreateOrderDto {
-  @IsInt()
-  ticketTypeId: number;
-
-  @IsInt()
-  @Min(1)
-  @Max(10)
-  quantity: number;
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(10)
+  @IsInt({ each: true })
+  seatIds: number[];
 }

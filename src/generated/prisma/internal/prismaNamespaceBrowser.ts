@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Event: 'Event',
   TicketType: 'TicketType',
+  Seat: 'Seat',
   Order: 'Order',
   Ticket: 'Ticket'
 } as const
@@ -102,12 +103,20 @@ export const TicketTypeScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
   name: 'name',
-  price: 'price',
-  quantity: 'quantity',
-  sold: 'sold'
+  price: 'price'
 } as const
 
 export type TicketTypeScalarFieldEnum = (typeof TicketTypeScalarFieldEnum)[keyof typeof TicketTypeScalarFieldEnum]
+
+
+export const SeatScalarFieldEnum = {
+  id: 'id',
+  ticketTypeId: 'ticketTypeId',
+  row: 'row',
+  number: 'number'
+} as const
+
+export type SeatScalarFieldEnum = (typeof SeatScalarFieldEnum)[keyof typeof SeatScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
@@ -124,7 +133,7 @@ export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof Or
 export const TicketScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
-  ticketTypeId: 'ticketTypeId',
+  seatId: 'seatId',
   code: 'code',
   status: 'status',
   createdAt: 'createdAt'

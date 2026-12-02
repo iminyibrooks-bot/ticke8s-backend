@@ -29,19 +29,19 @@ export type AggregateTicket = {
 export type TicketAvgAggregateOutputType = {
   id: number | null
   orderId: number | null
-  ticketTypeId: number | null
+  seatId: number | null
 }
 
 export type TicketSumAggregateOutputType = {
   id: number | null
   orderId: number | null
-  ticketTypeId: number | null
+  seatId: number | null
 }
 
 export type TicketMinAggregateOutputType = {
   id: number | null
   orderId: number | null
-  ticketTypeId: number | null
+  seatId: number | null
   code: string | null
   status: $Enums.TicketStatus | null
   createdAt: Date | null
@@ -50,7 +50,7 @@ export type TicketMinAggregateOutputType = {
 export type TicketMaxAggregateOutputType = {
   id: number | null
   orderId: number | null
-  ticketTypeId: number | null
+  seatId: number | null
   code: string | null
   status: $Enums.TicketStatus | null
   createdAt: Date | null
@@ -59,7 +59,7 @@ export type TicketMaxAggregateOutputType = {
 export type TicketCountAggregateOutputType = {
   id: number
   orderId: number
-  ticketTypeId: number
+  seatId: number
   code: number
   status: number
   createdAt: number
@@ -70,19 +70,19 @@ export type TicketCountAggregateOutputType = {
 export type TicketAvgAggregateInputType = {
   id?: true
   orderId?: true
-  ticketTypeId?: true
+  seatId?: true
 }
 
 export type TicketSumAggregateInputType = {
   id?: true
   orderId?: true
-  ticketTypeId?: true
+  seatId?: true
 }
 
 export type TicketMinAggregateInputType = {
   id?: true
   orderId?: true
-  ticketTypeId?: true
+  seatId?: true
   code?: true
   status?: true
   createdAt?: true
@@ -91,7 +91,7 @@ export type TicketMinAggregateInputType = {
 export type TicketMaxAggregateInputType = {
   id?: true
   orderId?: true
-  ticketTypeId?: true
+  seatId?: true
   code?: true
   status?: true
   createdAt?: true
@@ -100,7 +100,7 @@ export type TicketMaxAggregateInputType = {
 export type TicketCountAggregateInputType = {
   id?: true
   orderId?: true
-  ticketTypeId?: true
+  seatId?: true
   code?: true
   status?: true
   createdAt?: true
@@ -196,7 +196,7 @@ export type TicketGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type TicketGroupByOutputType = {
   id: number
   orderId: number
-  ticketTypeId: number
+  seatId: number
   code: string
   status: $Enums.TicketStatus
   createdAt: Date
@@ -228,43 +228,43 @@ export type TicketWhereInput = {
   NOT?: Prisma.TicketWhereInput | Prisma.TicketWhereInput[]
   id?: Prisma.IntFilter<"Ticket"> | number
   orderId?: Prisma.IntFilter<"Ticket"> | number
-  ticketTypeId?: Prisma.IntFilter<"Ticket"> | number
+  seatId?: Prisma.IntFilter<"Ticket"> | number
   code?: Prisma.StringFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
-  ticketType?: Prisma.XOR<Prisma.TicketTypeScalarRelationFilter, Prisma.TicketTypeWhereInput>
+  seat?: Prisma.XOR<Prisma.SeatScalarRelationFilter, Prisma.SeatWhereInput>
 }
 
 export type TicketOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
-  ticketType?: Prisma.TicketTypeOrderByWithRelationInput
+  seat?: Prisma.SeatOrderByWithRelationInput
 }
 
 export type TicketWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  seatId?: number
   code?: string
   AND?: Prisma.TicketWhereInput | Prisma.TicketWhereInput[]
   OR?: Prisma.TicketWhereInput[]
   NOT?: Prisma.TicketWhereInput | Prisma.TicketWhereInput[]
   orderId?: Prisma.IntFilter<"Ticket"> | number
-  ticketTypeId?: Prisma.IntFilter<"Ticket"> | number
   status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
-  ticketType?: Prisma.XOR<Prisma.TicketTypeScalarRelationFilter, Prisma.TicketTypeWhereInput>
-}, "id" | "code">
+  seat?: Prisma.XOR<Prisma.SeatScalarRelationFilter, Prisma.SeatWhereInput>
+}, "id" | "seatId" | "code">
 
 export type TicketOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -281,7 +281,7 @@ export type TicketScalarWhereWithAggregatesInput = {
   NOT?: Prisma.TicketScalarWhereWithAggregatesInput | Prisma.TicketScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
   orderId?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
-  ticketTypeId?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
+  seatId?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
   code?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusWithAggregatesFilter<"Ticket"> | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Ticket"> | Date | string
@@ -292,13 +292,13 @@ export type TicketCreateInput = {
   status?: $Enums.TicketStatus
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutTicketsInput
-  ticketType: Prisma.TicketTypeCreateNestedOneWithoutTicketsInput
+  seat: Prisma.SeatCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateInput = {
   id?: number
   orderId: number
-  ticketTypeId: number
+  seatId: number
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
@@ -309,13 +309,13 @@ export type TicketUpdateInput = {
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutTicketsNestedInput
-  ticketType?: Prisma.TicketTypeUpdateOneRequiredWithoutTicketsNestedInput
+  seat?: Prisma.SeatUpdateOneRequiredWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderId?: Prisma.IntFieldUpdateOperationsInput | number
-  ticketTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  seatId?: Prisma.IntFieldUpdateOperationsInput | number
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -324,7 +324,7 @@ export type TicketUncheckedUpdateInput = {
 export type TicketCreateManyInput = {
   id?: number
   orderId: number
-  ticketTypeId: number
+  seatId: number
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
@@ -339,10 +339,15 @@ export type TicketUpdateManyMutationInput = {
 export type TicketUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderId?: Prisma.IntFieldUpdateOperationsInput | number
-  ticketTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  seatId?: Prisma.IntFieldUpdateOperationsInput | number
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TicketNullableScalarRelationFilter = {
+  is?: Prisma.TicketWhereInput | null
+  isNot?: Prisma.TicketWhereInput | null
 }
 
 export type TicketListRelationFilter = {
@@ -358,7 +363,7 @@ export type TicketOrderByRelationAggregateInput = {
 export type TicketCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -367,13 +372,13 @@ export type TicketCountOrderByAggregateInput = {
 export type TicketAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
 }
 
 export type TicketMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -382,7 +387,7 @@ export type TicketMaxOrderByAggregateInput = {
 export type TicketMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -391,49 +396,39 @@ export type TicketMinOrderByAggregateInput = {
 export type TicketSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
-  ticketTypeId?: Prisma.SortOrder
+  seatId?: Prisma.SortOrder
 }
 
-export type TicketCreateNestedManyWithoutTicketTypeInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput> | Prisma.TicketCreateWithoutTicketTypeInput[] | Prisma.TicketUncheckedCreateWithoutTicketTypeInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutTicketTypeInput | Prisma.TicketCreateOrConnectWithoutTicketTypeInput[]
-  createMany?: Prisma.TicketCreateManyTicketTypeInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketCreateNestedOneWithoutSeatInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUncheckedCreateNestedManyWithoutTicketTypeInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput> | Prisma.TicketCreateWithoutTicketTypeInput[] | Prisma.TicketUncheckedCreateWithoutTicketTypeInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutTicketTypeInput | Prisma.TicketCreateOrConnectWithoutTicketTypeInput[]
-  createMany?: Prisma.TicketCreateManyTicketTypeInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketUncheckedCreateNestedOneWithoutSeatInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUpdateManyWithoutTicketTypeNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput> | Prisma.TicketCreateWithoutTicketTypeInput[] | Prisma.TicketUncheckedCreateWithoutTicketTypeInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutTicketTypeInput | Prisma.TicketCreateOrConnectWithoutTicketTypeInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutTicketTypeInput | Prisma.TicketUpsertWithWhereUniqueWithoutTicketTypeInput[]
-  createMany?: Prisma.TicketCreateManyTicketTypeInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutTicketTypeInput | Prisma.TicketUpdateWithWhereUniqueWithoutTicketTypeInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutTicketTypeInput | Prisma.TicketUpdateManyWithWhereWithoutTicketTypeInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUpdateOneWithoutSeatNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatInput
+  upsert?: Prisma.TicketUpsertWithoutSeatInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutSeatInput, Prisma.TicketUpdateWithoutSeatInput>, Prisma.TicketUncheckedUpdateWithoutSeatInput>
 }
 
-export type TicketUncheckedUpdateManyWithoutTicketTypeNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput> | Prisma.TicketCreateWithoutTicketTypeInput[] | Prisma.TicketUncheckedCreateWithoutTicketTypeInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutTicketTypeInput | Prisma.TicketCreateOrConnectWithoutTicketTypeInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutTicketTypeInput | Prisma.TicketUpsertWithWhereUniqueWithoutTicketTypeInput[]
-  createMany?: Prisma.TicketCreateManyTicketTypeInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutTicketTypeInput | Prisma.TicketUpdateWithWhereUniqueWithoutTicketTypeInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutTicketTypeInput | Prisma.TicketUpdateManyWithWhereWithoutTicketTypeInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUncheckedUpdateOneWithoutSeatNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatInput
+  upsert?: Prisma.TicketUpsertWithoutSeatInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutSeatInput, Prisma.TicketUpdateWithoutSeatInput>, Prisma.TicketUncheckedUpdateWithoutSeatInput>
 }
 
 export type TicketCreateNestedManyWithoutOrderInput = {
@@ -482,14 +477,14 @@ export type EnumTicketStatusFieldUpdateOperationsInput = {
   set?: $Enums.TicketStatus
 }
 
-export type TicketCreateWithoutTicketTypeInput = {
+export type TicketCreateWithoutSeatInput = {
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutTicketsInput
 }
 
-export type TicketUncheckedCreateWithoutTicketTypeInput = {
+export type TicketUncheckedCreateWithoutSeatInput = {
   id?: number
   orderId: number
   code?: string
@@ -497,54 +492,47 @@ export type TicketUncheckedCreateWithoutTicketTypeInput = {
   createdAt?: Date | string
 }
 
-export type TicketCreateOrConnectWithoutTicketTypeInput = {
+export type TicketCreateOrConnectWithoutSeatInput = {
   where: Prisma.TicketWhereUniqueInput
-  create: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput>
+  create: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
 }
 
-export type TicketCreateManyTicketTypeInputEnvelope = {
-  data: Prisma.TicketCreateManyTicketTypeInput | Prisma.TicketCreateManyTicketTypeInput[]
-  skipDuplicates?: boolean
+export type TicketUpsertWithoutSeatInput = {
+  update: Prisma.XOR<Prisma.TicketUpdateWithoutSeatInput, Prisma.TicketUncheckedUpdateWithoutSeatInput>
+  create: Prisma.XOR<Prisma.TicketCreateWithoutSeatInput, Prisma.TicketUncheckedCreateWithoutSeatInput>
+  where?: Prisma.TicketWhereInput
 }
 
-export type TicketUpsertWithWhereUniqueWithoutTicketTypeInput = {
-  where: Prisma.TicketWhereUniqueInput
-  update: Prisma.XOR<Prisma.TicketUpdateWithoutTicketTypeInput, Prisma.TicketUncheckedUpdateWithoutTicketTypeInput>
-  create: Prisma.XOR<Prisma.TicketCreateWithoutTicketTypeInput, Prisma.TicketUncheckedCreateWithoutTicketTypeInput>
+export type TicketUpdateToOneWithWhereWithoutSeatInput = {
+  where?: Prisma.TicketWhereInput
+  data: Prisma.XOR<Prisma.TicketUpdateWithoutSeatInput, Prisma.TicketUncheckedUpdateWithoutSeatInput>
 }
 
-export type TicketUpdateWithWhereUniqueWithoutTicketTypeInput = {
-  where: Prisma.TicketWhereUniqueInput
-  data: Prisma.XOR<Prisma.TicketUpdateWithoutTicketTypeInput, Prisma.TicketUncheckedUpdateWithoutTicketTypeInput>
+export type TicketUpdateWithoutSeatInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.OrderUpdateOneRequiredWithoutTicketsNestedInput
 }
 
-export type TicketUpdateManyWithWhereWithoutTicketTypeInput = {
-  where: Prisma.TicketScalarWhereInput
-  data: Prisma.XOR<Prisma.TicketUpdateManyMutationInput, Prisma.TicketUncheckedUpdateManyWithoutTicketTypeInput>
-}
-
-export type TicketScalarWhereInput = {
-  AND?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
-  OR?: Prisma.TicketScalarWhereInput[]
-  NOT?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
-  id?: Prisma.IntFilter<"Ticket"> | number
-  orderId?: Prisma.IntFilter<"Ticket"> | number
-  ticketTypeId?: Prisma.IntFilter<"Ticket"> | number
-  code?: Prisma.StringFilter<"Ticket"> | string
-  status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
-  createdAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
+export type TicketUncheckedUpdateWithoutSeatInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  orderId?: Prisma.IntFieldUpdateOperationsInput | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TicketCreateWithoutOrderInput = {
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
-  ticketType: Prisma.TicketTypeCreateNestedOneWithoutTicketsInput
+  seat: Prisma.SeatCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutOrderInput = {
   id?: number
-  ticketTypeId: number
+  seatId: number
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
@@ -576,40 +564,21 @@ export type TicketUpdateManyWithWhereWithoutOrderInput = {
   data: Prisma.XOR<Prisma.TicketUpdateManyMutationInput, Prisma.TicketUncheckedUpdateManyWithoutOrderInput>
 }
 
-export type TicketCreateManyTicketTypeInput = {
-  id?: number
-  orderId: number
-  code?: string
-  status?: $Enums.TicketStatus
-  createdAt?: Date | string
-}
-
-export type TicketUpdateWithoutTicketTypeInput = {
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  order?: Prisma.OrderUpdateOneRequiredWithoutTicketsNestedInput
-}
-
-export type TicketUncheckedUpdateWithoutTicketTypeInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  orderId?: Prisma.IntFieldUpdateOperationsInput | number
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type TicketUncheckedUpdateManyWithoutTicketTypeInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  orderId?: Prisma.IntFieldUpdateOperationsInput | number
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type TicketScalarWhereInput = {
+  AND?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+  OR?: Prisma.TicketScalarWhereInput[]
+  NOT?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+  id?: Prisma.IntFilter<"Ticket"> | number
+  orderId?: Prisma.IntFilter<"Ticket"> | number
+  seatId?: Prisma.IntFilter<"Ticket"> | number
+  code?: Prisma.StringFilter<"Ticket"> | string
+  status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
+  createdAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
 }
 
 export type TicketCreateManyOrderInput = {
   id?: number
-  ticketTypeId: number
+  seatId: number
   code?: string
   status?: $Enums.TicketStatus
   createdAt?: Date | string
@@ -619,12 +588,12 @@ export type TicketUpdateWithoutOrderInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ticketType?: Prisma.TicketTypeUpdateOneRequiredWithoutTicketsNestedInput
+  seat?: Prisma.SeatUpdateOneRequiredWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutOrderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  ticketTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  seatId?: Prisma.IntFieldUpdateOperationsInput | number
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -632,7 +601,7 @@ export type TicketUncheckedUpdateWithoutOrderInput = {
 
 export type TicketUncheckedUpdateManyWithoutOrderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  ticketTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  seatId?: Prisma.IntFieldUpdateOperationsInput | number
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -643,69 +612,69 @@ export type TicketUncheckedUpdateManyWithoutOrderInput = {
 export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   orderId?: boolean
-  ticketTypeId?: boolean
+  seatId?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   orderId?: boolean
-  ticketTypeId?: boolean
+  seatId?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   orderId?: boolean
-  ticketTypeId?: boolean
+  seatId?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectScalar = {
   id?: boolean
   orderId?: boolean
-  ticketTypeId?: boolean
+  seatId?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
 }
 
-export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "ticketTypeId" | "code" | "status" | "createdAt", ExtArgs["result"]["ticket"]>
+export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "seatId" | "code" | "status" | "createdAt", ExtArgs["result"]["ticket"]>
 export type TicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }
 export type TicketIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }
 export type TicketIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
+  seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
 }
 
 export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Ticket"
   objects: {
     order: Prisma.$OrderPayload<ExtArgs>
-    ticketType: Prisma.$TicketTypePayload<ExtArgs>
+    seat: Prisma.$SeatPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     orderId: number
-    ticketTypeId: number
+    seatId: number
     code: string
     status: $Enums.TicketStatus
     createdAt: Date
@@ -1104,7 +1073,7 @@ readonly fields: TicketFieldRefs;
 export interface Prisma__TicketClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   order<T extends Prisma.OrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  ticketType<T extends Prisma.TicketTypeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TicketTypeDefaultArgs<ExtArgs>>): Prisma.Prisma__TicketTypeClient<runtime.Types.Result.GetResult<Prisma.$TicketTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  seat<T extends Prisma.SeatDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SeatDefaultArgs<ExtArgs>>): Prisma.Prisma__SeatClient<runtime.Types.Result.GetResult<Prisma.$SeatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1136,7 +1105,7 @@ export interface Prisma__TicketClient<T, Null = never, ExtArgs extends runtime.T
 export interface TicketFieldRefs {
   readonly id: Prisma.FieldRef<"Ticket", 'Int'>
   readonly orderId: Prisma.FieldRef<"Ticket", 'Int'>
-  readonly ticketTypeId: Prisma.FieldRef<"Ticket", 'Int'>
+  readonly seatId: Prisma.FieldRef<"Ticket", 'Int'>
   readonly code: Prisma.FieldRef<"Ticket", 'String'>
   readonly status: Prisma.FieldRef<"Ticket", 'TicketStatus'>
   readonly createdAt: Prisma.FieldRef<"Ticket", 'DateTime'>

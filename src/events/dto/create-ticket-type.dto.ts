@@ -1,4 +1,4 @@
-import { IsInt, IsString, Min } from 'class-validator';
+import { IsInt, IsString, Max, Min } from 'class-validator';
 
 export class CreateTicketTypeDto {
   @IsString()
@@ -10,5 +10,11 @@ export class CreateTicketTypeDto {
 
   @IsInt()
   @Min(1)
-  quantity: number;
+  @Max(26)
+  rows: number;
+
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  seatsPerRow: number;
 }
