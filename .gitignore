@@ -61,3 +61,10 @@ node_modules/
 dist/
 
 /generated/prisma
+
+# generated / local tooling
+src/generated
+.claude
+.windsurf
+.agents
+skills-lock.json
