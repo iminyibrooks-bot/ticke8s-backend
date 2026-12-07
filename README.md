@@ -1,126 +1,99 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Ticketing System - Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+REST API for a seat-based event ticketing platform (football matches, concerts and similar events). Built with NestJS, Prisma and PostgreSQL.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Companion frontend: [ticke8s](https://github.com/iminyibrooks-bot/ticke8s)
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Registration and login with JWT, passwords hashed with bcrypt
+- Role-based access control (`ADMIN`, `CUSTOMER`) using guards and a `@Roles()` decorator
+- Events with seating sections; seats are generated automatically (rows x seats per row)
+- Seat selection: buyers pick exact seats, and a seat can never be sold twice
+- Orders with a demo payment step (no real money moves)
+- Tickets with unique codes (rendered as QR codes by the frontend); the gate scan only accepts tickets from paid orders and marks them used
+- Admin stats: events, seats taken, paid and pending orders, tickets scanned
 
-## Project setup
+## Tech stack
 
-```bash
-$ npm install
-```
+NestJS (TypeScript), Prisma 7 with the `@prisma/adapter-pg` driver adapter, PostgreSQL, JWT (`@nestjs/jwt`), `bcryptjs`, `class-validator` and `class-transformer`.
 
-## Compile and run the project
+## Getting started
 
-```bash
-# development
-$ npm run start
+Requirements: Node 22+ and PostgreSQL.
 
-# watch mode
-$ npm run start:dev
+Install dependencies:
 
-# production mode
-$ npm run start:prod
-```
+    npm install
 
-## Run tests
+Create a database and user (example):
 
-```bash
-# unit tests
-$ npm run test
+    sudo -u postgres psql -c "CREATE USER ticketing WITH PASSWORD 'choose-a-password';"
+    sudo -u postgres psql -c "ALTER USER ticketing CREATEDB;"
+    sudo -u postgres psql -c "CREATE DATABASE ticketing_db OWNER ticketing;"
 
-# e2e tests
-$ npm run test:e2e
+`CREATEDB` is needed because `prisma migrate dev` uses a temporary shadow database.
 
-# test coverage
-$ npm run test:cov
-```
+Create your environment file and fill it in (generate a secret with `openssl rand -hex 32`):
 
-## Deployment
+    cp .env.example .env
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Create the tables and generate the Prisma client:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+    npx prisma migrate dev
+    npx prisma generate
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+The generated client lives in `src/generated/prisma` and is not committed, so run `npx prisma generate` after cloning.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Start the server:
 
-## Observability
+    npm run start:dev
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+The API runs at http://localhost:3000.
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+### Making an admin
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+Register through `POST /auth/register`, then promote the account:
 
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+    psql -h localhost -U ticketing -d ticketing_db -c "UPDATE \"User\" SET role = 'ADMIN' WHERE email = 'you@example.com';"
 
-```bash
-$ npx @nestjs/observe link
-```
+Log in again afterwards, because the role is stored inside the token.
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+## API overview
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+| Method | Route | Access | Purpose |
+| --- | --- | --- | --- |
+| POST | /auth/register | public | Create a customer account, returns a JWT |
+| POST | /auth/login | public | Log in, returns a JWT |
+| GET | /auth/me | logged in | Current user from the token |
+| GET | /events | public | List events with their sections |
+| GET | /events/:id | public | Event with sections and seat availability |
+| POST | /events | admin | Create an event |
+| PATCH | /events/:id | admin | Edit an event |
+| DELETE | /events/:id | admin | Delete an event (blocked once tickets are sold) |
+| POST | /events/:id/ticket-types | admin | Add a section (name, price, rows, seatsPerRow) and generate its seats |
+| PATCH | /events/ticket-types/:id | admin | Edit a section's name or price |
+| DELETE | /events/ticket-types/:id | admin | Delete a section (blocked once seats are sold) |
+| POST | /orders | logged in | Reserve seats with `{ "seatIds": [1, 2] }` (max 10) |
+| GET | /orders/mine | logged in | Your orders and tickets |
+| POST | /orders/:id/pay | order owner | Demo payment, marks the order PAID |
+| POST | /orders/:id/cancel | order owner | Cancel an unpaid order and free its seats |
+| POST | /tickets/validate | admin | Gate scan with `{ "code": "..." }` |
+| GET | /admin/stats | admin | Dashboard numbers |
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+## Design decisions
 
-## Resources
+- **No double-booked seats.** `Ticket.seatId` is unique, so the database itself rejects a second ticket for the same seat, even when two requests race. The violation is returned as a 409.
+- **Atomic purchases.** Seat checks and order creation run in a single Prisma transaction, so a failed purchase leaves nothing behind.
+- **Atomic gate scans.** One conditional `updateMany` flips a ticket from VALID to USED only if its order is PAID, so two scanners cannot both accept the same ticket.
+- **Mass-assignment protection.** A global `ValidationPipe` with `whitelist` and `forbidNonWhitelisted` stops extra fields such as `role` from reaching the code.
+- **Roles live in the JWT.** A role change only takes effect after the user logs in again.
 
-Check out a few resources that may come in handy when working with NestJS:
+## Known limitations and roadmap
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Payment is a demo; real M-Pesa (Daraja) integration is planned
+- Unpaid orders hold their seats indefinitely; they need an expiry
+- Guest checkout (buying without an account) is planned
+- Multiple organizers with event ownership and commission tracking are planned
+- CORS is open for local development and should be restricted to the frontend domain before deploying
+- Login rate limiting and a seed command for the first admin are still to do
