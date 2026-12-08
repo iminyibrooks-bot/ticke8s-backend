@@ -9,7 +9,7 @@ async function bootstrap() {
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
   );
-  app.enableCors();
+  app.enableCors({ origin: process.env.FRONTEND_URL ?? true });
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
